@@ -1,0 +1,54 @@
+
+{% extends "public_base.html" %}
+
+{% block title %}Pembayaran QR - BIOSKOP PREMIUM{% endblock %}
+
+{% block content %}
+
+<section class="booking-section">
+
+    <div class="section-heading">
+        <span class="section-label">QR PAYMENT</span>
+        <h2>Pembayaran Tiket</h2>
+        <p>Scan QR untuk melihat informasi pembayaran pesananmu.</p>
+    </div>
+
+    <div class="card booking-card" style="text-align:center;">
+
+        <h3>{{ ticket.title }}</h3>
+
+        <div class="booking-info">
+            <p><i class="fas fa-chair"></i> Kursi: {{ ticket.seat }}</p>
+            <p><i class="fas fa-calendar"></i> Tanggal: {{ ticket.show_date }}</p>
+            <p><i class="fas fa-clock"></i> Jam: {{ ticket.show_time }}</p>
+            <p><i class="fas fa-ticket"></i> Total: Rp {{ "{:,.0f}".format(ticket.total or 0) }}</p>
+        </div>
+
+        <h3 style="margin-top:25px;">QR Pembayaran</h3>
+
+        <img
+            src="{{ payment_qr_url }}"
+            alt="QR Pembayaran"
+            style="width:220px; max-width:100%; background:white; padding:12px; border-radius:12px;"
+        >
+
+        <p style="margin-top:15px; color:#d6ad60;">
+            SIMULASI PEMBAYARAN
+        </p>
+
+        <p style="color:#929bad; font-size:13px;">
+            QR ini hanya untuk simulasi proyek, bukan pembayaran uang sungguhan.
+        </p>
+
+        <form method="POST" action="{{ url_for('confirm_payment', ticket_id=ticket.id) }}">
+            <button type="submit" class="btn" style="margin-top:20px;">
+                <i class="fas fa-check-circle"></i>
+                Konfirmasi Pembayaran
+            </button>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

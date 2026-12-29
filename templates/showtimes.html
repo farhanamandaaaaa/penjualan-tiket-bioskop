@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Jadwal Tayang{% endblock %}
+{% block heading %}Jadwal Tayang{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Jadwal Tayang</h1>
+<p class="page-subtitle">Atur jadwal pemutaran film di setiap studio.</p>
+
+<div class="card">
+    <h3 style="margin-bottom:20px; color:#f3d69b;">Tambah Jadwal</h3>
+
+    <form method="POST" action="/showtimes/add">
+        <label>Pilih Film</label>
+        <select name="movie_id" required>
+            <option value="">-- Pilih Film --</option>
+            {% for movie in movies %}
+            <option value="{{ movie.id }}">{{ movie.title }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Pilih Studio</label>
+        <select name="studio_id" required>
+            <option value="">-- Pilih Studio --</option>
+            {% for studio in studios %}
+            <option value="{{ studio.id }}">{{ studio.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Tanggal Tayang</label>
+        <input type="date" name="show_date" required>
+
+        <label>Jam Tayang</label>
+        <input type="time" name="show_time" required>
+
+        <label>Harga Tiket (Rp)</label>
+        <input type="number" name="price" min="1" placeholder="Contoh: 50000" required>
+
+        <button type="submit">Simpan Jadwal</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom:18px;">Daftar Jadwal</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Film</th>
+                    <th>Studio</th>
+                    <th>Tanggal</th>
+                    <th>Jam</th>
+                    <th>Harga</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in showtimes %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ item.title or '-' }}</td>
+                    <td>{{ item.name or '-' }}</td>
+                    <td>{{ item.show_date }}</td>
+                    <td>{{ item.show_time }}</td>
+                    <td>Rp {{ "{:,.0f}".format(item.price).replace(",", ".") }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty">Belum ada jadwal tayang.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

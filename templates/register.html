@@ -1,0 +1,79 @@
+
+{% extends "public_base.html" %}
+
+{% block title %}Daftar Akun - BIOSKOP PREMIUM{% endblock %}
+
+{% block content %}
+
+<section class="booking-section">
+    <div class="section-heading">
+        <span class="section-label">CREATE ACCOUNT</span>
+        <h2>Daftar Pelanggan</h2>
+        <p>Buat akun untuk mulai memesan tiket bioskop.</p>
+    </div>
+
+    <div class="card booking-card">
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Nama Lengkap</label>
+                <input
+                    type="text"
+                    name="full_name"
+                    placeholder="Masukkan nama lengkap"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Buat username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Minimal 6 karakter"
+                    minlength="6"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Konfirmasi Password</label>
+                <input
+                    type="password"
+                    name="confirm_password"
+                    placeholder="Ulangi password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="btn">
+                <i class="fas fa-user-plus"></i>
+                Buat Akun
+            </button>
+
+        </form>
+
+        <p style="text-align:center; margin-top:20px;">
+            Sudah punya akun?
+            <a href="{{ url_for('login') }}">Login di sini</a>
+        </p>
+
+    </div>
+</section>
+
+{% endblock %}

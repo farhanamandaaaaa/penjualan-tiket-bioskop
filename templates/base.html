@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}BIOSKOP PREMIUM{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="admin-layout">
+
+<div class="admin-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <a href="{{ url_for('dashboard') }}" class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-clapperboard"></i>
+            </div>
+
+            <div class="brand-text">
+                <strong>CINEMA</strong>
+                <span>PREMIUM EXPERIENCE</span>
+            </div>
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <div class="nav-heading">MENU UTAMA</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="nav-link {% if request.endpoint == 'dashboard' %}active{% endif %}">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{{ url_for('movies') }}"
+               class="nav-link {% if request.endpoint in ['movies','add_movie'] %}active{% endif %}">
+                <i class="fa-solid fa-film"></i>
+                <span>Manajemen Film</span>
+            </a>
+
+            <a href="{{ url_for('studios') }}"
+               class="nav-link {% if request.endpoint in ['studios','add_studio'] %}active{% endif %}">
+                <i class="fa-solid fa-couch"></i>
+                <span>Studio & Kursi</span>
+            </a>
+
+            <a href="{{ url_for('showtimes') }}"
+               class="nav-link {% if request.endpoint in ['showtimes','add_showtime'] %}active{% endif %}">
+                <i class="fa-regular fa-calendar-days"></i>
+                <span>Jadwal Tayang</span>
+            </a>
+
+            <a href="{{ url_for('tickets') }}"
+               class="nav-link {% if request.endpoint in ['tickets','add_ticket'] %}active{% endif %}">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Manajemen Tiket</span>
+            </a>
+
+        </nav>
+
+        <div class="nav-heading management-heading">MANAJEMEN</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('reports') }}"
+               class="nav-link {% if request.endpoint == 'reports' %}active{% endif %}">
+                <i class="fa-solid fa-chart-column"></i>
+                <span>Laporan</span>
+            </a>
+
+            <a href="{{ url_for('users') }}"
+               class="nav-link {% if request.endpoint == 'users' %}active{% endif %}">
+                <i class="fa-solid fa-users"></i>
+                <span>Pengguna</span>
+            </a>
+
+        </nav>
+
+        <!-- SIDEBAR BOTTOM -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-divider"></div>
+
+            <div class="admin-mini-profile">
+                <div class="admin-avatar">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+
+                <div class="admin-mini-info">
+                    <strong>{{ session.get('user', 'Admin') }}</strong>
+                    <span>Administrator</span>
+                </div>
+
+                <i class="fa-solid fa-circle-check verified-icon"></i>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                <span>Keluar Sistem</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <span class="topbar-caption">CINEMA MANAGEMENT SYSTEM</span>
+
+                <h2>{% block heading %}Dashboard{% endblock %}</h2>
+
+                <p>Kelola pengalaman bioskop dalam satu tempat.</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="topbar-status">
+                    <span class="status-dot"></span>
+                    Sistem Aktif
+                </div>
+
+                <div class="topbar-profile">
+                    <div class="topbar-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="topbar-profile-info">
+                        <strong>{{ session.get('user', 'Admin') }}</strong>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer class="admin-footer">
+            <span>© 2026 CINEMA PREMIUM</span>
+            <span>Designed for a better cinema experience.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

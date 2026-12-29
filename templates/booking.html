@@ -1,0 +1,60 @@
+
+{% extends "public_base.html" %}
+
+{% block title %}Pesan Tiket - BIOSKOP PREMIUM{% endblock %}
+
+{% block content %}
+
+<section class="booking-section">
+
+    <div class="section-heading">
+        <span class="section-label">BOOK YOUR TICKET</span>
+        <h2>Pesan Tiket Film</h2>
+        <p>Pilih kursi dan lanjutkan pemesanan tiketmu.</p>
+    </div>
+
+    <div class="card booking-card">
+
+        <h3>{{ showtime.title }}</h3>
+
+        <div class="booking-info">
+            <p><i class="fas fa-calendar"></i> {{ showtime.show_date }}</p>
+            <p><i class="fas fa-clock"></i> {{ showtime.show_time }}</p>
+            <p><i class="fas fa-door-open"></i> {{ showtime.studio_name }}</p>
+            <p><i class="fas fa-ticket"></i> Rp {{ "{:,.0f}".format(showtime.price or 0) }}</p>
+        </div>
+
+        <form method="POST">
+
+            <div class="form-group">
+                <label>Nama Pelanggan</label>
+                <input
+                    type="text"
+                    value="{{ customer_name }}"
+                    readonly
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Nomor Kursi</label>
+                <input
+                    type="text"
+                    name="seat"
+                    placeholder="Contoh: A1"
+                    required
+                >
+                <small>Masukkan nomor kursi yang ingin dipesan.</small>
+            </div>
+
+            <button type="submit" class="btn">
+                <i class="fas fa-check-circle"></i>
+                Lanjutkan Pemesanan
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

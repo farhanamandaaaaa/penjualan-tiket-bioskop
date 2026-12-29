@@ -1,0 +1,86 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard Overview{% endblock %}
+
+{% block content %}
+
+<div class="page-title">Selamat Datang di BIOSKOP PREMIUM</div>
+<div class="page-subtitle">
+    Berikut ringkasan aktivitas bioskop Anda hari ini.
+</div>
+
+<!-- TOMBOL SCAN QR -->
+<div style="margin: 25px 0;">
+    <a href="{{ url_for('scan_ticket') }}"
+       style="display:inline-block; padding:14px 24px;
+       background:linear-gradient(135deg, #f1d394, #d6ad60);
+       color:#111; border-radius:10px; text-decoration:none;
+       font-weight:bold;">
+        <i class="fas fa-qrcode"></i>
+        SCAN QR TIKET
+    </a>
+</div>
+<div class="stats">
+
+    <div class="stat-card">
+        <h3><i class="fas fa-film"></i> Total Film</h3>
+        <h1>{{ stats.movies }}</h1>
+        <p>Film terdaftar</p>
+    </div>
+
+    <div class="stat-card">
+        <h3><i class="fas fa-door-open"></i> Total Studio</h3>
+        <h1>{{ stats.studios }}</h1>
+        <p>Studio tersedia</p>
+    </div>
+
+    <div class="stat-card">
+        <h3><i class="fas fa-calendar-alt"></i> Jadwal Tayang</h3>
+        <h1>{{ stats.showtimes }}</h1>
+        <p>Jadwal terdaftar</p>
+    </div>
+
+    <div class="stat-card">
+        <h3><i class="fas fa-ticket-alt"></i> Total Tiket</h3>
+        <h1>{{ stats.tickets }}</h1>
+        <p>Tiket tercatat</p>
+    </div>
+
+</div>
+
+<div class="card">
+    <h3><i class="fas fa-bolt"></i> Akses Cepat</h3>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+
+        <a href="{{ url_for('movies') }}" class="btn">
+            <i class="fas fa-film"></i> Kelola Film
+        </a>
+
+        <a href="{{ url_for('studios') }}" class="btn">
+            <i class="fas fa-door-open"></i> Kelola Studio
+        </a>
+
+        <a href="{{ url_for('showtimes') }}" class="btn">
+            <i class="fas fa-calendar"></i> Atur Jadwal
+        </a>
+
+        <a href="{{ url_for('tickets') }}" class="btn">
+            <i class="fas fa-ticket-alt"></i> Kelola Tiket
+        </a>
+
+    </div>
+</div>
+
+<div class="card">
+    <h3><i class="fas fa-star"></i> BIOSKOP PREMIUM</h3>
+    <p style="color:var(--muted);line-height:1.8;">
+        Sistem manajemen bioskop terpadu untuk mengelola film,
+        studio, jadwal tayang, pemesanan tiket, dan laporan
+        pendapatan dalam satu tempat.
+    </p>
+</div>
+
+{% endblock %}

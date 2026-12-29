@@ -1,0 +1,102 @@
+
+{% extends "public_base.html" %}
+
+{% block title %}Beranda - BIOSKOP PREMIUM{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-label">
+            <i class="fas fa-star"></i> EXPERIENCE THE MAGIC
+        </span>
+
+        <h1>FILM TERBAIK.<br><span>PENGALAMAN TERBAIK.</span></h1>
+
+        <p>
+            Nikmati pengalaman menonton film dengan kenyamanan
+            dan kualitas terbaik bersama BIOSKOP PREMIUM.
+        </p>
+
+        <a href="#films" class="btn">
+            <i class="fas fa-ticket"></i> Jelajahi Film
+        </a>
+    </div>
+
+    <div class="hero-decoration">
+        <i class="fas fa-film"></i>
+    </div>
+</section>
+
+<section class="movie-section" id="films">
+
+    <div class="section-heading">
+        <div>
+            <span class="section-label">NOW SHOWING</span>
+            <h2>Film Sedang Tayang</h2>
+            <p>Pilih film favoritmu dan pesan tiket sekarang.</p>
+        </div>
+    </div>
+
+    <div class="movie-grid">
+
+        {% for movie in movies %}
+
+        <div class="movie-card">
+
+            
+<div class="movie-poster">
+
+    {% if movie.poster %}
+        <img src="{{ url_for('uploaded_file', filename=movie.poster) }}"
+             alt="{{ movie.title }}"
+             style="width:100%; height:100%; object-fit:cover;">
+    {% else %}
+        <div class="poster-placeholder">
+            <i class="fas fa-film"></i>
+            <span>{{ movie.title }}</span>
+        </div>
+    {% endif %}
+
+    <span class="movie-rating">
+        <i class="fas fa-star"></i>
+        {{ movie.rating or 'N/A' }}
+    </span>
+
+</div>
+
+
+            <div class="movie-info">
+                <h3>{{ movie.title }}</h3>
+
+                <p>{{ movie.genre or 'Film' }}</p>
+
+                <div class="movie-meta">
+                    <span>
+                        <i class="far fa-clock"></i>
+                        {{ movie.duration or '-' }} menit
+                    </span>
+                </div>
+
+                <a href="{{ url_for('movie_detail', movie_id=movie.id) }}"
+                   class="btn movie-btn">
+                    Lihat Jadwal
+                </a>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-movies">
+            <i class="fas fa-film"></i>
+            <h3>Belum Ada Film</h3>
+            <p>Film yang tersedia akan muncul di sini.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}

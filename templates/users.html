@@ -1,0 +1,36 @@
+
+{% extends "base.html" %}
+
+{% block title %}Pengguna{% endblock %}
+{% block heading %}Manajemen Pengguna{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h3>Daftar Pengguna</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.role }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="3">Belum ada pengguna.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,68 @@
+
+{% extends "base.html" %}
+
+{% block title %}Edit Film - BIOSKOP PREMIUM{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>Edit Film</h2>
+    <p>Ubah informasi film dan poster.</p>
+</div>
+
+<div class="card" style="padding:25px; margin-top:20px;">
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <label>Judul Film</label>
+        <input type="text" name="title"
+               value="{{ movie.title }}" required>
+
+        <label>Genre</label>
+        <input type="text" name="genre"
+               value="{{ movie.genre or '' }}">
+
+        <label>Durasi (menit)</label>
+        <input type="number" name="duration"
+               value="{{ movie.duration or 0 }}">
+
+        <label>Rating</label>
+        <select name="rating">
+            <option value="SU" {% if movie.rating == 'SU' %}selected{% endif %}>SU - Semua Umur</option>
+            <option value="13+" {% if movie.rating == '13+' %}selected{% endif %}>13+</option>
+            <option value="17+" {% if movie.rating == '17+' %}selected{% endif %}>17+</option>
+            <option value="21+" {% if movie.rating == '21+' %}selected{% endif %}>21+</option>
+        </select>
+
+        <label>Deskripsi Film</label>
+        <textarea name="description" rows="5">{{ movie.description or '' }}</textarea>
+
+        <label>Poster Film Saat Ini</label>
+
+        {% if movie.poster %}
+        <div style="margin:15px 0;">
+            <img src="{{ url_for('uploaded_file', filename=movie.poster) }}"
+                 style="width:150px; border-radius:12px;">
+        </div>
+        {% else %}
+        <p>Belum ada poster.</p>
+        {% endif %}
+
+        <label>Ganti Poster (opsional)</label>
+        <input type="file" name="poster" accept=".jpg,.jpeg,.png,.webp">
+
+        <br><br>
+
+        <button type="submit" class="btn">
+            <i class="fas fa-save"></i> Simpan Perubahan
+        </button>
+
+        <a href="{{ url_for('movies') }}" class="btn">
+            Kembali
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}

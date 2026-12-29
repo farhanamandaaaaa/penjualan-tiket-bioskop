@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BIOSKOP PREMIUM</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="login-page">
+    <div class="login-box">
+
+        <div style="text-align:center; margin-bottom:28px;">
+            <div class="brand-icon" style="margin:auto; width:65px; height:65px;">
+                <i class="fa-solid fa-film"></i>
+            </div>
+
+            <h1 style="margin-top:18px;">BIOSKOP PREMIUM</h1>
+            <p style="color:#929bad; font-size:13px;">
+                Cinema Management System
+            </p>
+        </div>
+
+        <h3 style="margin-bottom:20px;">Selamat Datang!</h3>
+
+        {% if error %}
+        <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST">
+            <label>Username</label>
+            <input
+                type="text"
+                name="username"
+                placeholder="Masukkan username"
+                required
+            >
+
+            <label>Password</label>
+            <input
+                type="password"
+                name="password"
+                placeholder="Masukkan password"
+                required
+            >
+
+            <button type="submit" style="width:100%; margin-top:10px;">
+                <i class="fa-solid fa-right-to-bracket"></i>
+                MASUK KE SISTEM
+            </button>
+        </form>
+
+        <p style="text-align:center; color:#929bad; margin-top:22px;">
+            Belum punya akun pelanggan?
+            <a href="{{ url_for('register') }}">Daftar di sini</a>
+        </p>
+
+        <p style="text-align:center; color:#929bad; font-size:11px; margin-top:25px;">
+            BIOSKOP PREMIUM © 2026
+        </p>
+
+    </div>
+</div>
+
+</body>
+</html>

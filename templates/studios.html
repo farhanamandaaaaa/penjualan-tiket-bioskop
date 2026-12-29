@@ -1,0 +1,62 @@
+
+{% extends "base.html" %}
+
+{% block title %}Studio dan Kursi{% endblock %}
+{% block heading %}Studio & Kursi{% endblock %}
+
+{% block content %}
+
+<h1 class="page-title">Studio & Kursi</h1>
+<p class="page-subtitle">Atur kapasitas studio dan jumlah kursi bioskop.</p>
+
+<div class="card">
+    <h3 style="margin-bottom:20px; color:#f3d69b;">Tambah Studio</h3>
+
+    <form method="POST" action="/studios/add">
+        <label>Nama Studio</label>
+        <input type="text" name="name" placeholder="Contoh: Studio 1" required>
+
+        <label>Jumlah Baris</label>
+        <input type="number" name="rows" min="1" max="30" value="5" required>
+
+        <label>Jumlah Kolom</label>
+        <input type="number" name="cols" min="1" max="30" value="8" required>
+
+        <button type="submit">Simpan Studio</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3 style="margin-bottom:18px;">Daftar Studio</h3>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>No.</th>
+                    <th>Nama Studio</th>
+                    <th>Baris</th>
+                    <th>Kolom</th>
+                    <th>Total Kursi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for studio in studios %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ studio.name }}</td>
+                    <td>{{ studio.rows }}</td>
+                    <td>{{ studio.cols }}</td>
+                    <td>{{ studio.rows * studio.cols }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="empty">Belum ada studio.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

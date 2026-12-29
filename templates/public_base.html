@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}BIOSKOP PREMIUM{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="public-nav">
+
+    <a href="{{ url_for('home') }}" class="public-logo">
+        <i class="fas fa-film"></i>
+        BIOSKOP<span> PREMIUM</span>
+    </a>
+
+    <div class="public-links">
+
+        <a href="{{ url_for('home') }}">Beranda</a>
+        <a href="{{ url_for('home') }}#films">Film</a>
+
+        {% if session.get('role') == 'customer' %}
+
+            <a href="{{ url_for('my_tickets') }}">Tiket Saya</a>
+            <a href="{{ url_for('logout') }}">Keluar</a>
+
+        {% elif session.get('role') == 'admin' %}
+
+            <a href="{{ url_for('dashboard') }}">Dashboard Admin</a>
+            <a href="{{ url_for('logout') }}">Keluar</a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Daftar</a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+<main class="public-content">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="public-footer">
+    <h3>BIOSKOP PREMIUM</h3>
+    <p>Pengalaman menonton film yang lebih istimewa.</p>
+    <p>© 2026 BIOSKOP PREMIUM</p>
+</footer>
+
+</body>
+</html>

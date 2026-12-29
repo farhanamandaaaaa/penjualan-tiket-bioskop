@@ -1,0 +1,72 @@
+
+{% extends "public_base.html" %}
+
+{% block title %}Tiket Saya - BIOSKOP PREMIUM{% endblock %}
+
+{% block content %}
+<section class="tickets-section">
+
+    <div class="section-heading">
+        <span class="section-label">MY BOOKINGS</span>
+        <h2>Tiket Saya</h2>
+        <p>Daftar tiket dan QR Code untuk masuk bioskop.</p>
+    </div>
+
+    <div class="ticket-grid">
+
+        {% for ticket in tickets %}
+
+        <div class="card ticket-card">
+
+            <div class="ticket-header">
+                <i class="fas fa-ticket-alt"></i>
+                <span>BIOSKOP PREMIUM</span>
+            </div>
+
+            <h3>{{ ticket.title }}</h3>
+
+            <div class="ticket-details">
+                <p><strong>Nama:</strong> {{ ticket.customer }}</p>
+                <p><strong>Kursi:</strong> {{ ticket.seat }}</p>
+                <p><strong>Tanggal:</strong> {{ ticket.show_date }}</p>
+                <p><strong>Jam:</strong> {{ ticket.show_time }}</p>
+                <p><strong>Total:</strong> Rp {{ "{:,.0f}".format(ticket.total or 0) }}</p>
+            </div>
+
+            <div class="ticket-status">
+                {{ ticket.status }}
+            </div>
+
+            {% if ticket.qr_image and ticket.payment_status == 'Paid' %}
+            <div style="text-align:center; margin-top:25px;">
+                <h3>QR TIKET</h3>
+
+                <img
+                    src="{{ ticket.qr_image }}"
+                    alt="QR Tiket"
+                    style="width:190px; height:190px; background:white; padding:10px; border-radius:12px;"
+                >
+
+                <p style="color:#929bad; margin-top:10px;">
+                    Tunjukkan QR ini kepada petugas bioskop.
+                </p>
+            </div>
+            {% endif %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-movies">
+            <i class="fas fa-ticket-alt"></i>
+            <h3>Belum Ada Tiket</h3>
+            <p>Tiket yang kamu pesan akan muncul di sini.</p>
+            <a href="{{ url_for('home') }}" class="btn">Cari Film</a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+{% endblock %}

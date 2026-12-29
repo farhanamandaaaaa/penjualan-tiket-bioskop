@@ -1,0 +1,117 @@
+
+{% extends "base.html" %}
+
+{% block title %}Manajemen Film - BIOSKOP PREMIUM{% endblock %}
+
+{% block content %}
+
+<div class="page-header">
+    <h2>Manajemen Film</h2>
+    <p>Kelola daftar film yang tersedia di bioskop.</p>
+</div>
+
+<div class="card" style="padding:25px; margin-top:20px;">
+
+    <h3>Tambah Film Baru</h3>
+
+    <form method="POST" action="{{ url_for('add_movie') }}"
+          enctype="multipart/form-data">
+
+        <label>Judul Film</label>
+        <input type="text" name="title" placeholder="Masukkan judul film" required>
+
+        <label>Genre</label>
+        <input type="text" name="genre" placeholder="Contoh: Action, Drama">
+
+        <label>Durasi (menit)</label>
+        <input type="number" name="duration" placeholder="120">
+
+        <label>Rating</label>
+        <select name="rating">
+            <option value="SU">SU - Semua Umur</option>
+            <option value="13+">13+</option>
+            <option value="17+">17+</option>
+            <option value="21+">21+</option>
+        </select>
+
+        <label>Deskripsi Film</label>
+        <textarea name="description" rows="4"></textarea>
+
+        <label>Poster Film</label>
+        <input type="file" name="poster" accept=".jpg,.jpeg,.png,.webp">
+
+        <br><br>
+
+        <button type="submit" class="btn">
+            <i class="fas fa-plus"></i> Simpan Film
+        </button>
+
+    </form>
+</div>
+
+<div class="card" style="padding:25px; margin-top:20px;">
+
+    <h3>Daftar Film</h3>
+
+    <div style="overflow-x:auto;">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Poster</th>
+                    <th>Judul Film</th>
+                    <th>Genre</th>
+                    <th>Durasi</th>
+                    <th>Rating</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for movie in movies %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        {% if movie.poster %}
+                        <img src="{{ url_for('uploaded_file', filename=movie.poster) }}"
+                             style="width:55px;height:75px;object-fit:cover;border-radius:8px;">
+                        {% else %}
+                        Tidak ada poster
+                        {% endif %}
+                    </td>
+
+                    <td>{{ movie.title }}</td>
+                    <td>{{ movie.genre }}</td>
+                    <td>{{ movie.duration }} menit</td>
+                    <td>{{ movie.rating }}</td>
+
+                    <td>
+                        <a href="{{ url_for('edit_movie', movie_id=movie.id) }}"
+                           class="btn">
+                            <i class="fas fa-edit"></i> Edit
+                        </a>
+
+                        <a href="{{ url_for('delete_movie', movie_id=movie.id) }}"
+                           class="btn"
+                           onclick="return confirm('Yakin ingin menghapus film ini?')">
+                            <i class="fas fa-trash"></i> Hapus
+                        </a>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="7" style="text-align:center;">
+                        Belum ada film.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+</div>
+
+{% endblock %}

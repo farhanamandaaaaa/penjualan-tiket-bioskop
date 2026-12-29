@@ -1,0 +1,140 @@
+
+{% extends "public_base.html" %}
+
+{% block title %}Tiket Valid - BIOSKOP PREMIUM{% endblock %}
+
+{% block content %}
+<style>
+.verify-page {
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.verify-card {
+    background: linear-gradient(145deg, #111c2e, #080d18);
+    border: 1px solid #d6ad60;
+    border-radius: 20px;
+    padding: 35px;
+    color: #f4f5f8;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(0,0,0,.35);
+}
+
+.verify-icon {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(54,201,155,.12);
+    color: #36c99b;
+    font-size: 42px;
+    border: 2px solid #36c99b;
+}
+
+.verify-card h1 {
+    color: #f1d394;
+    margin-bottom: 8px;
+    font-size: 27px;
+}
+
+.verify-subtitle {
+    color: #36c99b;
+    font-weight: bold;
+    margin-bottom: 28px;
+}
+
+.verify-details {
+    text-align: left;
+    background: #17243a;
+    border-radius: 13px;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+.verify-details p {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid #29374d;
+    padding: 12px 0;
+    margin: 0;
+}
+
+.verify-details p:last-child {
+    border-bottom: none;
+}
+
+.verify-details span {
+    color: #8995a8;
+}
+
+.verify-details strong {
+    color: #f1d394;
+    text-align: right;
+}
+
+.verify-footer {
+    color: #8995a8;
+    margin-top: 25px;
+    font-size: 12px;
+}
+</style>
+
+<section class="verify-page">
+    <div class="verify-card">
+
+        <div class="verify-icon">
+            <i class="fas fa-check"></i>
+        </div>
+
+        <h1>TIKET VALID</h1>
+        <p class="verify-subtitle">
+            <i class="fas fa-shield-alt"></i>
+            TIKET BERHASIL DIVERIFIKASI
+        </p>
+
+        <div class="verify-details">
+            <p>
+                <span>Nama Pelanggan</span>
+                <strong>{{ ticket.customer }}</strong>
+            </p>
+
+            <p>
+                <span>Film</span>
+                <strong>{{ ticket.title }}</strong>
+            </p>
+
+            <p>
+                <span>Nomor Kursi</span>
+                <strong>{{ ticket.seat }}</strong>
+            </p>
+
+            <p>
+                <span>Tanggal</span>
+                <strong>{{ ticket.show_date }}</strong>
+            </p>
+
+            <p>
+                <span>Jam Tayang</span>
+                <strong>{{ ticket.show_time }}</strong>
+            </p>
+
+            <p>
+                <span>Studio</span>
+                <strong>{{ ticket.studio_name }}</strong>
+            </p>
+        </div>
+
+        <div class="verify-footer">
+            BIOSKOP PREMIUM © 2026
+            <br>
+            Sistem Verifikasi Tiket Digital
+        </div>
+
+    </div>
+</section>
+{% endblock %}

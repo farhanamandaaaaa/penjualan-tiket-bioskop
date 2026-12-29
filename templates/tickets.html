@@ -1,0 +1,58 @@
+
+{% extends "public_base.html" %}
+
+{% block title %}Tiket Saya - BIOSKOP PREMIUM{% endblock %}
+
+{% block content %}
+
+<section class="tickets-section">
+
+    <div class="section-heading">
+        <span class="section-label">MY BOOKINGS</span>
+        <h2>Tiket Saya</h2>
+        <p>Lihat daftar pemesanan tiket bioskop Anda.</p>
+    </div>
+
+    <div class="customer-ticket-list">
+
+        {% for ticket in tickets %}
+
+        <div class="customer-ticket">
+
+            <div class="ticket-icon">
+                <i class="fas fa-ticket"></i>
+            </div>
+
+            <div class="ticket-details">
+                <h3>{{ ticket.title or 'Film Bioskop' }}</h3>
+                <p>Nama: {{ ticket.customer }}</p>
+                <p>Kursi: {{ ticket.seat }}</p>
+                <p>Tanggal: {{ ticket.show_date or '-' }}</p>
+                <p>Jam: {{ ticket.show_time or '-' }}</p>
+            </div>
+
+            <div class="ticket-status">
+                <span>{{ ticket.status }}</span>
+                <strong>Rp {{ "{:,.0f}".format(ticket.total) }}</strong>
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-movies">
+            <i class="fas fa-ticket"></i>
+            <h3>Belum Ada Tiket</h3>
+            <p>Pesanan tiket Anda akan muncul di sini.</p>
+            <a href="{{ url_for('home') }}" class="btn">
+                Cari Film
+            </a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
